@@ -1,0 +1,2962 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121512">
+<title>Dawat Naama | Royal Wedding Invitation</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&family=Pinyon+Script&family=Almendra:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* -------------------------------------------------------------
+   CSS RESET & VARIABLES (Luxury Dark Gold & Ivory Palette)
+   ------------------------------------------------------------- */
+:root {
+  --ivory: #0f120e;
+  --ivory-surface: #181c17;
+  --ivory-card: #1f241e;
+  --line: rgba(212, 175, 55, 0.22);
+  --line-strong: rgba(212, 175, 55, 0.45);
+  --ink: #f7ede0;
+  --ink-muted: #c4b9a8;
+  --gold: #c5a46d;
+  --celebration-gold: #d4af37;
+  --bright-gold: #f8df8e;
+  --antique-gold: #9e824c;
+  --burgundy: #541926;
+  --emerald: #143527;
+  --amber: #704712;
+  --royal-blue: #142338;
+  --white: #ffffff;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-script: "Pinyon Script", cursive;
+  --font-arabic: "Amiri", "Traditional Arabic", serif;
+  --font-mono: "Space Mono", monospace;
+  --shadow-sm: 0 4px 14px rgba(0,0,0,0.3);
+  --shadow-md: 0 12px 36px rgba(0,0,0,0.45);
+  --shadow-lg: 0 24px 64px rgba(0,0,0,0.65);
+  --shadow-gold: 0 0 35px rgba(212, 175, 55, 0.2);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+body.locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+::selection {
+  background: var(--celebration-gold);
+  color: #121512;
+}
+
+/* -------------------------------------------------------------
+   MUSIC TOGGLE & FLOATING REPLAY CONTROLS
+   ------------------------------------------------------------- */
+.audio-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1050;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: rgba(24, 28, 23, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--bright-gold);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--shadow-sm);
+}
+
+.audio-toggle:hover {
+  transform: scale(1.08);
+  border-color: var(--celebration-gold);
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.4);
+}
+
+.replay-btn {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 1050;
+  background: rgba(24, 28, 23, 0.9);
+  color: #f7ede0;
+  border: 1px solid var(--line-strong);
+  border-radius: 30px;
+  padding: 10px 22px;
+  font: 600 11px var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.replay-btn:hover {
+  background: var(--celebration-gold);
+  color: #121512;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.45);
+}
+
+/* -------------------------------------------------------------
+   GATEFOLD REALISTIC ENVELOPE OPENING (Preserved & Exact)
+   ------------------------------------------------------------- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: radial-gradient(ellipse at 50% 45%, rgba(28, 23, 19, 0.95) 0%, rgba(12, 10, 8, 0.99) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: opacity 1.35s cubic-bezier(0.25, 1, 0.3, 1), visibility 1.35s ease;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.intro.opening {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro.dismissed {
+  visibility: hidden;
+  display: none !important;
+}
+
+.intro-copy {
+  text-align: center;
+  margin-bottom: 12px;
+  color: #fff;
+}
+
+.intro-copy .intro-script {
+  display: block;
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 5.5vw, 2.9rem);
+  color: #f5cf68;
+  margin-bottom: 2px;
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+.intro-copy p {
+  margin: 0;
+  font: 400 clamp(0.72rem, 2.2vw, 0.82rem) var(--font-sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d8cbbb;
+  opacity: 0.9;
+}
+
+.envelope-stage {
+  position: relative;
+  width: min(88vw, 420px);
+  aspect-ratio: 720 / 1280;
+  max-height: min(74vh, 720px);
+  margin: 6px auto;
+  border-radius: 12px;
+  box-shadow: 
+    0 30px 70px rgba(0, 0, 0, 0.75),
+    0 10px 30px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(212, 175, 55, 0.45);
+  perspective: 1200px;
+  user-select: none;
+}
+
+#sparkles-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.envelope-gatefold {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.3);
+  background: #ffffff;
+}
+
+.envelope-card-peek {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.envelope-card-peek img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.flap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform, opacity;
+  transition: transform 1.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.flap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.left-flap {
+  z-index: 21;
+}
+
+.right-flap {
+  z-index: 22;
+}
+
+.intro.opening .left-flap {
+  transform: translate3d(-105%, 0, 0);
+  opacity: 0.15;
+}
+
+.intro.opening .right-flap {
+  transform: translate3d(105%, 0, 0);
+  opacity: 0.15;
+}
+
+.seal-trigger {
+  position: absolute;
+  left: 17%;
+  top: 42.5%;
+  width: 28%;
+  height: 16%;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  outline: none;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.seal-trigger:hover {
+  transform: scale(1.05);
+}
+
+.seal-cue {
+  position: absolute;
+  bottom: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(30, 24, 18, 0.92);
+  color: #f7ede0;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 14px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  animation: floatCue 2.4s infinite ease-in-out;
+}
+
+@keyframes floatCue {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -4px); }
+}
+
+.seal-trigger:hover .seal-cue {
+  background: rgba(184, 134, 54, 0.95);
+  color: #ffffff;
+}
+
+.intro-ornament {
+  margin-top: 10px;
+  opacity: 0.65;
+}
+
+.intro-ornament svg {
+  width: 140px;
+  height: 22px;
+  fill: none;
+  stroke: var(--celebration-gold);
+  stroke-width: 1.2;
+}
+
+.skip {
+  background: none;
+  border: none;
+  color: #c9bca8;
+  font: 500 0.72rem var(--font-sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-top: 10px;
+  padding: 6px 14px;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.skip:hover {
+  opacity: 1;
+  color: var(--celebration-gold);
+}
+
+/* -------------------------------------------------------------
+   HERO SECTION (Cinematic Edge-to-Edge & Staggered Animations)
+   ------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 80px 20px 60px;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(18, 22, 17, 0.55) 0%, rgba(10, 13, 10, 0.88) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-shade::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 160px;
+  background: linear-gradient(to bottom, transparent, var(--ivory));
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Hero Staggered Animation States */
+.hero .hero-crest {
+  opacity: 0;
+  transform: scale(0.65) rotate(-15deg);
+  filter: blur(10px);
+  transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), 
+              filter 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 0.15s;
+  margin-bottom: 18px;
+}
+
+.hero.hero-active .hero-crest {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  filter: blur(0);
+}
+
+.hero-crest-svg {
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.5));
+  animation: crestPulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes crestPulse {
+  0% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.4)); }
+  100% { transform: scale(1.05); filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.7)); }
+}
+
+.hero .hero-eyebrow {
+  opacity: 0;
+  transform: translateY(30px);
+  clip-path: inset(100% 0 0 0);
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 1s cubic-bezier(0.16, 1, 0.3, 1), 
+              clip-path 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 0.45s;
+  font: 500 clamp(0.72rem, 2vw, 0.88rem) var(--font-sans);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--bright-gold);
+  margin-bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero.hero-active .hero-eyebrow {
+  opacity: 1;
+  transform: translateY(0);
+  clip-path: inset(0 0 0 0);
+}
+
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: "";
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--celebration-gold));
+}
+
+.hero-eyebrow::after {
+  background: linear-gradient(to left, transparent, var(--celebration-gold));
+}
+
+.hero-names-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  margin: 6px 0 16px;
+}
+
+.name-groom {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: clamp(3.2rem, 9vw, 6.2rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translateY(50px) rotateX(25deg);
+  filter: blur(10px);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), 
+              filter 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 0.75s;
+  color: #ffffff;
+}
+
+.hero.hero-active .name-groom {
+  opacity: 1;
+  transform: translateY(0) rotateX(0deg);
+  filter: blur(0);
+}
+
+.name-amp {
+  display: inline-block;
+  font-family: var(--font-script);
+  font-size: clamp(2.6rem, 7vw, 4.8rem);
+  color: var(--bright-gold);
+  opacity: 0;
+  transform: scale(0) rotate(-25deg);
+  filter: blur(8px);
+  transition: opacity 1s cubic-bezier(0.34, 1.56, 0.64, 1), 
+              transform 1s cubic-bezier(0.34, 1.56, 0.64, 1), 
+              filter 1s ease;
+  transition-delay: 1.05s;
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+}
+
+.hero.hero-active .name-amp {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  filter: blur(0);
+  animation: floatAmp 4.5s ease-in-out infinite 2.2s;
+}
+
+@keyframes floatAmp {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1.06) translateY(-6px); }
+}
+
+.name-bride {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: clamp(3.2rem, 9vw, 6.2rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translateY(50px) rotateX(25deg);
+  filter: blur(10px);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), 
+              filter 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 1.25s;
+  color: #ffffff;
+}
+
+.hero.hero-active .name-bride {
+  opacity: 1;
+  transform: translateY(0) rotateX(0deg);
+  filter: blur(0);
+}
+
+/* Luxury Light Sweep Shimmer */
+.shimmer-text {
+  background: linear-gradient(
+    115deg,
+    #ffffff 0%,
+    #ffffff 25%,
+    #f8e5bd 45%,
+    #d4af37 60%,
+    #f8e5bd 75%,
+    #ffffff 90%,
+    #ffffff 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldSweep 7s linear infinite;
+}
+
+@keyframes goldSweep {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 240% 50%; }
+}
+
+.hero .hero-tagline {
+  font-family: var(--font-script);
+  font-size: clamp(1.8rem, 4.5vw, 2.7rem);
+  color: var(--bright-gold);
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+  transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), 
+              filter 1.1s ease;
+  transition-delay: 1.55s;
+  margin-bottom: 22px;
+  text-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+}
+
+.hero.hero-active .hero-tagline {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.hero .hero-date-badge {
+  opacity: 0;
+  transform: translateY(24px) scale(0.95);
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 1.8s;
+  background: rgba(30, 36, 28, 0.75);
+  border: 1px solid var(--line-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 40px;
+  padding: 8px 22px;
+  font: 500 0.8rem var(--font-sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  margin-bottom: 28px;
+}
+
+.hero.hero-active .hero-date-badge {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.hero-date-badge .star-icon {
+  color: var(--celebration-gold);
+  animation: spinSlow 12s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 21st.dev Style Glassmorphism Countdown */
+.hero .hero-countdown {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 2.05s;
+  display: flex;
+  justify-content: center;
+  gap: clamp(10px, 2.5vw, 18px);
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.hero.hero-active .hero-countdown {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.countdown-box {
+  background: rgba(26, 32, 25, 0.7);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 14px;
+  padding: 14px 18px;
+  min-width: clamp(68px, 16vw, 92px);
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.countdown-box:hover {
+  transform: translateY(-4px);
+  border-color: var(--celebration-gold);
+  box-shadow: 0 14px 34px rgba(212, 175, 55, 0.25);
+}
+
+.countdown-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  font-weight: 600;
+  color: var(--bright-gold);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.countdown-lbl {
+  display: block;
+  font: 500 0.65rem var(--font-sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.hero .scroll-indicator {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s ease, transform 1s ease;
+  transition-delay: 2.35s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--bright-gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.hero.hero-active .scroll-indicator {
+  opacity: 0.85;
+  transform: translateY(0);
+}
+
+.scroll-pill {
+  width: 22px;
+  height: 36px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 20px;
+  position: relative;
+}
+
+.scroll-pill::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 7px;
+  background: var(--celebration-gold);
+  border-radius: 4px;
+  animation: scrollDown 2s infinite ease-in-out;
+}
+
+@keyframes scrollDown {
+  0% { transform: translate(-50%, 0); opacity: 0; }
+  40% { opacity: 1; }
+  80% { transform: translate(-50%, 14px); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* -------------------------------------------------------------
+   GLOBAL CONTAINER & REVEAL SYSTEM
+   ------------------------------------------------------------- */
+main {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(60px, 9vw, 100px) 24px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: clamp(36px, 6vw, 56px);
+}
+
+.section-script {
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--bright-gold);
+  display: block;
+  margin-bottom: 2px;
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 16px auto;
+  max-width: 280px;
+}
+
+.gold-divider::before,
+.gold-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--celebration-gold));
+}
+
+.gold-divider::after {
+  background: linear-gradient(to left, transparent, var(--celebration-gold));
+}
+
+.gold-divider span {
+  color: var(--celebration-gold);
+  font-size: 14px;
+}
+
+/* -------------------------------------------------------------
+   SECTION 1: SACRED MIHRAB ARCH BENTO BOX
+   ------------------------------------------------------------- */
+.bento-grid-arch {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (max-width: 860px) {
+  .bento-grid-arch {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mihrab-card {
+  background: linear-gradient(160deg, rgba(32, 40, 30, 0.85) 0%, rgba(20, 24, 19, 0.95) 100%);
+  border: 1px solid var(--line);
+  border-radius: 200px 200px 24px 24px;
+  padding: clamp(48px, 7vw, 72px) clamp(24px, 5vw, 44px) clamp(36px, 5vw, 50px);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.mihrab-card::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 190px 190px 18px 18px;
+  pointer-events: none;
+}
+
+.arabic-calligraphy {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  color: var(--bright-gold);
+  direction: rtl;
+  margin-bottom: 20px;
+  line-height: 1.5;
+  text-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+}
+
+.quran-verse {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+  font-style: italic;
+  color: #f7ede0;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.verse-source {
+  font: 500 0.72rem var(--font-sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--celebration-gold);
+  margin-bottom: 24px;
+  display: block;
+}
+
+.mihrab-message {
+  font-size: clamp(0.9rem, 2vw, 1.02rem);
+  color: var(--ink-muted);
+  line-height: 1.8;
+}
+
+.bento-side-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.heritage-card {
+  background: linear-gradient(145deg, rgba(30, 36, 28, 0.8) 0%, rgba(18, 22, 17, 0.9) 100%);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 32px 28px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  flex: 1;
+}
+
+.heritage-card .crest-monogram {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  color: var(--bright-gold);
+  letter-spacing: 0.15em;
+  margin-bottom: 12px;
+}
+
+.heritage-card h4 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.heritage-card p {
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+/* Interactive Dua Blessing Button */
+.dua-counter-card {
+  background: linear-gradient(145deg, rgba(36, 44, 34, 0.85) 0%, rgba(22, 28, 21, 0.95) 100%);
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  padding: 26px 28px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.dua-btn {
+  background: linear-gradient(135deg, #d4af37 0%, #b89329 100%);
+  border: none;
+  border-radius: 30px;
+  color: #121512;
+  font: 600 0.82rem var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 12px 26px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dua-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 10px 28px rgba(212, 175, 55, 0.55);
+}
+
+.dua-count-val {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--bright-gold);
+}
+
+/* -------------------------------------------------------------
+   SECTION 2: 3D GYRO-TILT SCRATCH VAULT
+   ------------------------------------------------------------- */
+.vault-stage {
+  perspective: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+}
+
+.scratch-tilt-card {
+  position: relative;
+  width: min(92vw, 480px);
+  height: 290px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #1f271d 0%, #131712 100%);
+  border: 1px solid var(--line-strong);
+  box-shadow: 
+    0 25px 60px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(212, 175, 55, 0.15);
+  overflow: hidden;
+  transition: transform 0.2s ease-out, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+  touch-action: none;
+}
+
+.scratch-tilt-card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed rgba(212, 175, 55, 0.3);
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.secret-underneath {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  z-index: 1;
+  background: radial-gradient(circle at 50% 50%, rgba(38, 48, 35, 0.95) 0%, rgba(18, 22, 17, 0.98) 100%);
+}
+
+.secret-underneath .vault-kicker {
+  font: 600 0.72rem var(--font-sans);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--bright-gold);
+  margin-bottom: 8px;
+}
+
+.secret-underneath .vault-date {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5.5vw, 2.9rem);
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.1;
+  margin-bottom: 8px;
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+.secret-underneath .vault-sub {
+  font-family: var(--font-script);
+  font-size: clamp(1.4rem, 3.8vw, 1.9rem);
+  color: var(--bright-gold);
+}
+
+#scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  cursor: crosshair;
+  border-radius: 20px;
+  transition: opacity 0.6s ease;
+}
+
+.scratch-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(92vw, 480px);
+  margin-top: 18px;
+  padding: 0 8px;
+}
+
+.scratch-hint-txt {
+  font: 500 0.8rem var(--font-sans);
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.scratch-meter-pill {
+  background: rgba(30, 36, 28, 0.8);
+  border: 1px solid var(--line);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font: 600 0.72rem var(--font-mono);
+  color: var(--bright-gold);
+}
+
+/* Gated Celebration Banner */
+.gate-banner {
+  margin-top: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(30, 38, 28, 0.85);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 10px 24px;
+  font: 500 0.78rem var(--font-sans);
+  color: var(--ink-muted);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.4s ease;
+}
+
+.gate-banner.unlocked {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: var(--celebration-gold);
+  color: #ffffff;
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+}
+
+/* -------------------------------------------------------------
+   SECTION 3: 21ST.DEV HORIZONTAL INTERACTIVE SUITE
+   ------------------------------------------------------------- */
+.gated-suite {
+  opacity: 0.3;
+  filter: blur(8px);
+  pointer-events: none;
+  transition: opacity 0.8s ease, filter 0.8s ease;
+}
+
+.gated-suite.unlocked {
+  opacity: 1;
+  filter: blur(0);
+  pointer-events: auto;
+}
+
+.timeline-tabs-wrap {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto 36px;
+  background: rgba(22, 28, 20, 0.8);
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  padding: 6px;
+  display: flex;
+  gap: 6px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.tab-pill {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font: 600 clamp(0.68rem, 1.8vw, 0.78rem) var(--font-sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 12px 14px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tab-pill.active {
+  color: #121512;
+  background: var(--celebration-gold);
+  box-shadow: 0 4px 18px rgba(212, 175, 55, 0.45);
+}
+
+.occasion-stage {
+  max-width: 840px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.occasion-card {
+  display: none;
+  border-radius: 24px;
+  padding: clamp(36px, 6vw, 56px) clamp(24px, 5vw, 48px);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: cardFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  position: relative;
+  overflow: hidden;
+}
+
+.occasion-card.active {
+  display: block;
+}
+
+@keyframes cardFadeUp {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Occasion Themed Accents */
+.theme-mehendi {
+  background: linear-gradient(150deg, rgba(20, 48, 34, 0.9) 0%, rgba(14, 28, 21, 0.96) 100%);
+  border-color: rgba(46, 140, 94, 0.45);
+}
+
+.theme-haldi {
+  background: linear-gradient(150deg, rgba(62, 44, 16, 0.9) 0%, rgba(28, 20, 8, 0.96) 100%);
+  border-color: rgba(224, 162, 54, 0.45);
+}
+
+.theme-nikah {
+  background: linear-gradient(150deg, rgba(68, 20, 32, 0.9) 0%, rgba(30, 10, 16, 0.96) 100%);
+  border-color: rgba(200, 70, 95, 0.45);
+}
+
+.theme-reception {
+  background: linear-gradient(150deg, rgba(20, 32, 52, 0.9) 0%, rgba(10, 16, 28, 0.96) 100%);
+  border-color: rgba(74, 128, 200, 0.45);
+}
+
+.occasion-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.occasion-number-chip {
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid var(--line-strong);
+  color: var(--bright-gold);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font: 600 0.72rem var(--font-mono);
+  letter-spacing: 0.1em;
+}
+
+.occasion-date-pill {
+  font: 500 0.82rem var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.occasion-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.occasion-tagline {
+  font-family: var(--font-script);
+  font-size: clamp(1.6rem, 3.6vw, 2.1rem);
+  color: var(--bright-gold);
+  margin-bottom: 24px;
+}
+
+.occasion-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.info-box {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 16px 20px;
+}
+
+.info-box-label {
+  font: 600 0.68rem var(--font-sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--celebration-gold);
+  margin-bottom: 4px;
+  display: block;
+}
+
+.info-box-value {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.occasion-desc {
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.occasion-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.cal-btn {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--bright-gold);
+  border-radius: 30px;
+  padding: 10px 22px;
+  font: 600 0.76rem var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.cal-btn:hover {
+  background: var(--celebration-gold);
+  color: #121512;
+  border-color: var(--celebration-gold);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}
+
+.attire-pill {
+  font: 500 0.72rem var(--font-sans);
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+/* -------------------------------------------------------------
+   SECTION 4: ASYMMETRICAL DESTINATION BENTO
+   ------------------------------------------------------------- */
+.destination-bento {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (max-width: 880px) {
+  .destination-bento {
+    grid-template-columns: 1fr;
+  }
+}
+
+.venue-details-card {
+  background: linear-gradient(150deg, rgba(30, 36, 28, 0.85) 0%, rgba(18, 22, 17, 0.95) 100%);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(32px, 5vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.venue-badge {
+  font: 600 0.72rem var(--font-sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--celebration-gold);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.venue-name {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.venue-address {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.copy-address-btn {
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid var(--line-strong);
+  color: var(--bright-gold);
+  border-radius: 30px;
+  padding: 8px 18px;
+  font: 600 0.72rem var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-bottom: 28px;
+  transition: all 0.3s ease;
+}
+
+.copy-address-btn:hover {
+  background: var(--celebration-gold);
+  color: #121512;
+}
+
+.travel-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.travel-chip {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.directions-btn-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-route {
+  flex: 1;
+  min-width: 140px;
+  background: linear-gradient(135deg, #d4af37 0%, #b89329 100%);
+  color: #121512;
+  border-radius: 30px;
+  padding: 12px 20px;
+  text-align: center;
+  text-decoration: none;
+  font: 600 0.78rem var(--font-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-route:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(212, 175, 55, 0.55);
+}
+
+.map-container-card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-md);
+  min-height: 400px;
+  background: #1a1e19;
+}
+
+.map-container-card iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  border: none;
+  display: block;
+  filter: contrast(105%) brightness(95%);
+}
+
+/* -------------------------------------------------------------
+   SECTION 5: INTERACTIVE BLESSINGS & DIGITAL GUESTBOOK
+   ------------------------------------------------------------- */
+.guestbook-card {
+  background: linear-gradient(150deg, rgba(28, 34, 26, 0.85) 0%, rgba(16, 20, 15, 0.95) 100%);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(36px, 6vw, 56px) clamp(20px, 5vw, 44px);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+/* 21st.dev Sliding RSVP Segmented Control */
+.rsvp-segmented {
+  display: flex;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  padding: 6px;
+  max-width: 480px;
+  margin: 0 auto 30px;
+  position: relative;
+}
+
+.rsvp-opt {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font: 600 clamp(0.72rem, 2vw, 0.8rem) var(--font-sans);
+  letter-spacing: 0.1em;
+  padding: 10px 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.rsvp-opt.selected {
+  background: var(--celebration-gold);
+  color: #121512;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.4);
+}
+
+.blessing-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.blessing-quick-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  color: var(--bright-gold);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.blessing-quick-chip:hover {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: var(--celebration-gold);
+  transform: translateY(-2px);
+}
+
+.guest-input-wrap {
+  display: flex;
+  gap: 12px;
+  max-width: 600px;
+  margin: 0 auto 28px;
+  flex-wrap: wrap;
+}
+
+.guest-name-field,
+.guest-msg-field {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 18px;
+  color: #fff;
+  font: 400 0.9rem var(--font-sans);
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.guest-name-field {
+  width: 100%;
+}
+
+.guest-msg-field {
+  width: 100%;
+  resize: none;
+  height: 80px;
+}
+
+.guest-name-field:focus,
+.guest-msg-field:focus {
+  border-color: var(--celebration-gold);
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.3);
+}
+
+.btn-send-blessing {
+  background: linear-gradient(135deg, #d4af37 0%, #b89329 100%);
+  color: #121512;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 30px;
+  font: 600 0.82rem var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin: 0 auto;
+  display: block;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-send-blessing:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 28px rgba(212, 175, 55, 0.55);
+}
+
+/* Live Scrolling Blessings Marquee */
+.blessings-stream-box {
+  margin-top: 36px;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  overflow: hidden;
+  position: relative;
+}
+
+.blessings-stream-box::before,
+.blessings-stream-box::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.blessings-stream-box::before {
+  left: 0;
+  background: linear-gradient(to right, rgba(20, 24, 18, 0.95), transparent);
+}
+
+.blessings-stream-box::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(20, 24, 18, 0.95), transparent);
+}
+
+.stream-track {
+  display: flex;
+  gap: 18px;
+  animation: streamMarquee 32s linear infinite;
+  width: max-content;
+}
+
+@keyframes streamMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.blessing-card-pill {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 18px;
+  white-space: nowrap;
+}
+
+.blessing-author {
+  font-weight: 600;
+  font-size: 0.78rem;
+  color: var(--bright-gold);
+  margin-right: 8px;
+}
+
+.blessing-text {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+/* -------------------------------------------------------------
+   SECTION 6: GRAND FINALE & SIGNATURES
+   ------------------------------------------------------------- */
+.finale-card {
+  background: linear-gradient(160deg, rgba(32, 24, 28, 0.9) 0%, rgba(16, 12, 14, 0.98) 100%);
+  border: 1px solid var(--line-strong);
+  border-radius: 28px;
+  padding: clamp(48px, 8vw, 80px) clamp(24px, 5vw, 56px);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.finale-card::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.finale-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.8vw, 1.6rem);
+  font-style: italic;
+  color: #f7ede0;
+  max-width: 620px;
+  margin: 0 auto 28px;
+  line-height: 1.7;
+}
+
+.signatures-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 5vw, 40px);
+  margin: 28px 0;
+  flex-wrap: wrap;
+}
+
+.sig-name {
+  font-family: var(--font-script);
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  color: var(--bright-gold);
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+.sig-amp {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  color: var(--celebration-gold);
+}
+
+.master-cal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.btn-master-cal {
+  background: linear-gradient(135deg, #d4af37 0%, #b89329 100%);
+  color: #121512;
+  border-radius: 30px;
+  padding: 13px 28px;
+  text-decoration: none;
+  font: 600 0.8rem var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 22px rgba(212, 175, 55, 0.4);
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-master-cal:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.6);
+}
+
+.btn-ics {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--bright-gold);
+  border-radius: 30px;
+  padding: 13px 26px;
+  text-decoration: none;
+  font: 600 0.8rem var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-ics:hover {
+  background: rgba(212, 175, 55, 0.15);
+  border-color: var(--celebration-gold);
+  color: #ffffff;
+}
+
+/* -------------------------------------------------------------
+   FOOTER (Official Dawat Naama Brand Banner - Preserved)
+   ------------------------------------------------------------- */
+.brand-footer {
+  padding: 50px 20px 40px;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+.footer-wrap {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.footer-banner-link {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.footer-banner-link:hover {
+  transform: scale(1.03);
+  opacity: 0.95;
+}
+
+.footer-banner-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.5));
+}
+
+/* Toast Message */
+.toast-msg {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(24, 30, 22, 0.95);
+  border: 1px solid var(--celebration-gold);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font: 500 0.82rem var(--font-sans);
+  letter-spacing: 0.1em;
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 3000;
+}
+
+.toast-msg.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+</style>
+</head>
+
+<body class="locked">
+
+<!-- Audio Toggle Button -->
+<button class="audio-toggle" id="audioToggle" aria-label="Toggle wedding music" title="Toggle Music">♫</button>
+<audio id="music" loop preload="none">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Floating Replay Opening Button -->
+<button class="replay-btn" id="replayBtn" aria-label="Replay invitation opening">
+  <span>↺</span> Replay Envelope
+</button>
+
+<!-- -------------------------------------------------------------
+     GATEFOLD REALISTIC ENVELOPE OVERLAY (Preserved Opening)
+     ------------------------------------------------------------- -->
+<div class="intro" id="intro" role="dialog" aria-label="Open wedding invitation">
+  <div class="intro-copy">
+    <span class="intro-script">A Royal Union</span>
+    <p>Tap the wax seal to open your invitation</p>
+  </div>
+  
+  <div class="envelope-stage" id="envelopeStage">
+    <!-- Ambient Sparkle Canvas inside stage -->
+    <canvas id="sparkles-canvas"></canvas>
+
+    <!-- Gatefold Flaps Container -->
+    <div class="envelope-gatefold" id="envelopeGatefold">
+      <!-- Peeking Card Background inside envelope -->
+      <div class="envelope-card-peek">
+        <img src="card_bg.jpg" alt="Invitation Card Preview">
+      </div>
+
+      <!-- Left Flap -->
+      <div class="flap left-flap" id="leftFlap">
+        <img src="left_flap.png" alt="Left Envelope Flap">
+      </div>
+
+      <!-- Right Flap (Contains the 3D blended Dawat Naama wax seal) -->
+      <div class="flap right-flap" id="rightFlap">
+        <img src="right_flap.png" alt="Right Envelope Flap with Wax Seal">
+        
+        <!-- Interactive Trigger directly on the seal (animated circles removed) -->
+        <div class="seal-trigger" id="sealTrigger" role="button" tabindex="0" aria-label="Open wedding invitation">
+          <div class="seal-cue">Click seal to open</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-ornament" aria-hidden="true">
+    <svg viewBox="0 0 160 26"><path d="M3 13h45c12 0 14-10 23-10s11 10 18 10h68M48 13c10 0 14 10 23 10s13-10 18-10"/><circle cx="80" cy="13" r="3"/><path d="M76 13c-9-11-17-7-12-1m20 1c9-11 17-7 12-1"/></svg>
+  </div>
+  
+  <button class="skip" id="skip">Skip intro</button>
+</div>
+
+<!-- -------------------------------------------------------------
+     HERO SECTION (Full-Screen Edge-to-Edge with Staggered Kinetic Typography)
+     ------------------------------------------------------------- -->
+<header class="hero" id="hero">
+  <img class="hero-media" id="heroFallback" src="hero_bg.jpg" alt="Romantic wedding floral decoration">
+  <video class="hero-media" id="heroVideo" autoplay muted loop playsinline poster="hero_bg.jpg">
+    <source src="hero_video.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade"></div>
+
+  <div class="hero-content">
+    <!-- 1. Staggered Crest (0.15s delay) -->
+    <div class="hero-crest">
+      <svg class="hero-crest-svg" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+        <circle cx="50" cy="50" r="44" stroke="#d4af37" stroke-width="1.2" stroke-dasharray="3 4"/>
+        <circle cx="50" cy="50" r="38" stroke="#f8df8e" stroke-width="0.8"/>
+        <path d="M50 20 L53 32 L65 35 L55 42 L58 54 L50 46 L42 54 L45 42 L35 35 L47 32 Z" fill="#d4af37" opacity="0.85"/>
+        <path d="M30 68 C40 60 60 60 70 68" stroke="#d4af37" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="50" cy="74" r="2.5" fill="#f8df8e"/>
+      </svg>
+    </div>
+
+    <!-- 2. Staggered Eyebrow with clip-path (0.45s delay) -->
+    <div class="hero-eyebrow">
+      Together with their families
+    </div>
+
+    <!-- 3. Staggered Groom, Ampersand, Bride with 3D elevation (0.75s, 1.05s, 1.25s delays) -->
+    <div class="hero-names-wrap">
+      <h1 style="display:contents">
+        <span class="name-groom shimmer-text" id="groomName">Ahad</span>
+        <span class="name-amp">&amp;</span>
+        <span class="name-bride shimmer-text" id="brideName">Ayesha</span>
+      </h1>
+    </div>
+
+    <!-- 4. Staggered Tagline in Pinyon Script (1.55s delay) -->
+    <div class="hero-tagline">
+      Request the honor of your presence
+    </div>
+
+    <!-- 5. Staggered Date Badge Pill (1.8s delay) -->
+    <div class="hero-date-badge">
+      <span class="star-icon">✦</span>
+      <span>Sunday, 14 February 2027 • Jaipur, Rajasthan</span>
+      <span class="star-icon">✦</span>
+    </div>
+
+    <!-- 6. Staggered 21st.dev Glassmorphism Countdown (2.05s delay) -->
+    <div class="hero-countdown" id="heroCountdown" aria-label="Countdown to wedding celebration">
+      <div class="countdown-box">
+        <span class="countdown-num" id="days">00</span>
+        <span class="countdown-lbl">Days</span>
+      </div>
+      <div class="countdown-box">
+        <span class="countdown-num" id="hours">00</span>
+        <span class="countdown-lbl">Hours</span>
+      </div>
+      <div class="countdown-box">
+        <span class="countdown-num" id="minutes">00</span>
+        <span class="countdown-lbl">Minutes</span>
+      </div>
+      <div class="countdown-box">
+        <span class="countdown-num" id="seconds">00</span>
+        <span class="countdown-lbl">Seconds</span>
+      </div>
+    </div>
+
+    <!-- 7. Staggered Scroll Indicator (2.35s delay) -->
+    <div class="scroll-indicator" id="scrollCue">
+      <span>Scroll to explore</span>
+      <div class="scroll-pill"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- -------------------------------------------------------------
+       SECTION 1: THE SACRED UNION (ARCHED MIHRAB BENTO BOX)
+       ------------------------------------------------------------- -->
+  <section class="container" id="sacredSection">
+    <div class="section-head reveal">
+      <span class="section-script">The Sacred Bond</span>
+      <h2 class="section-title">In The Name of Love &amp; Mercy</h2>
+      <div class="gold-divider"><span>✦</span></div>
+    </div>
+
+    <div class="bento-grid-arch">
+      <!-- Main Arched Mihrab Card -->
+      <div class="mihrab-card reveal">
+        <div class="arabic-calligraphy" lang="ar">
+          بِسْمِ اللَّٰهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </div>
+        <div class="gold-divider" style="margin: 10px auto 20px;"><span>✦</span></div>
+        <blockquote class="quran-verse">
+          “And among His signs is that He created for you mates from among yourselves, that you may dwell in tranquility with them, and He has put love and mercy between your hearts.”
+        </blockquote>
+        <span class="verse-source">— Surah Ar-Rum [30:21] —</span>
+        <p class="mihrab-message">
+          With grateful hearts and the blessings of the Almighty, we invite you to witness the beginning of our lifelong union. Your prayers and presence will illuminate our path as we embark on this sacred journey together.
+        </p>
+      </div>
+
+      <!-- Side Column: Heritage & Interactive Dua Counter -->
+      <div class="bento-side-column">
+        <!-- Family Heritage Card -->
+        <div class="heritage-card reveal">
+          <div class="crest-monogram">A &amp; A</div>
+          <h4>The Families Unite</h4>
+          <p>
+            With immense joy, the families of Mr. &amp; Mrs. Zubair Ahmed and Mr. &amp; Mrs. Tariq Siddiqui cordially invite you to celebrate the wedding of their children, Ahad &amp; Ayesha.
+          </p>
+        </div>
+
+        <!-- Interactive Dua / Ameen Blessing Widget -->
+        <div class="dua-counter-card reveal">
+          <span style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--celebration-gold); display:block; margin-bottom:4px;">Guest Prayers</span>
+          <div style="margin: 6px 0;">
+            <span class="dua-count-val" id="duaCount">1,482</span> <span style="font-size:0.85rem; color:var(--ink-muted);">Duas Shared</span>
+          </div>
+          <button class="dua-btn" id="sendDuaBtn">
+            <span>✨</span> Send Your Ameen
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+       SECTION 2: MYSTERY DATE (3D GYRO-TILT SCRATCH VAULT)
+       ------------------------------------------------------------- -->
+  <section class="container" id="scratchSection">
+    <div class="section-head reveal">
+      <span class="section-script">A Royal Surprise</span>
+      <h2 class="section-title">Scratch to Reveal The Date</h2>
+      <div class="gold-divider"><span>✦</span></div>
+    </div>
+
+    <div class="vault-stage reveal">
+      <!-- 3D Perspective Tilt Card Container -->
+      <div class="scratch-tilt-card" id="scratchTiltCard">
+        <!-- Hidden Secret Revealed Underneath -->
+        <div class="secret-underneath">
+          <span class="vault-kicker">Save The Sacred Date</span>
+          <div class="vault-date">14 February 2027</div>
+          <div class="vault-sub">Two hearts, one eternal beginning</div>
+          <span style="font-size:0.75rem; color:var(--ink-muted); margin-top:8px; letter-spacing:0.18em; text-transform:uppercase;">The Grand Heritage Palace • Jaipur</span>
+        </div>
+
+        <!-- Interactive Gold Foil Scratch Canvas -->
+        <canvas id="scratch-canvas" aria-label="Scratch the gold surface with your cursor or finger to reveal wedding date"></canvas>
+      </div>
+
+      <!-- Scratch HUD & Progress Meter -->
+      <div class="scratch-hud">
+        <span class="scratch-hint-txt" id="scratchHintTxt">Rub gold foil to unlock celebration</span>
+        <div class="scratch-meter-pill" id="scratchMeter">0% CLEARED</div>
+      </div>
+
+      <!-- Scroll Gate Lock Pill -->
+      <div class="gate-banner" id="gateBanner">
+        <span id="gateLockIcon">🔒</span>
+        <span id="gateStatusText">Scratch 50% of the foil above to unlock the celebration itinerary</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+       SECTION 3: THE CELEBRATION SUITE (21ST.DEV HORIZONTAL CARDS)
+       ------------------------------------------------------------- -->
+  <div id="gatedContentSuite" class="gated-suite">
+    <section class="container" id="itinerarySection">
+      <div class="section-head reveal">
+        <span class="section-script">The Festivities</span>
+        <h2 class="section-title">Celebration Itinerary</h2>
+        <div class="gold-divider"><span>✦</span></div>
+      </div>
+
+      <!-- Gliding Pill Tabs Navigation -->
+      <div class="timeline-tabs-wrap reveal" role="tablist">
+        <button class="tab-pill active" data-tab="0">
+          <span>🌿</span> Mehendi
+        </button>
+        <button class="tab-pill" data-tab="1">
+          <span>☀️</span> Haldi
+        </button>
+        <button class="tab-pill" data-tab="2">
+          <span>💍</span> Nikah
+        </button>
+        <button class="tab-pill" data-tab="3">
+          <span>✨</span> Walima
+        </button>
+      </div>
+
+      <!-- Occasion Cards Suite -->
+      <div class="occasion-stage reveal">
+        <!-- Occasion 1: Mehendi -->
+        <article class="occasion-card theme-mehendi active" id="occasion-0">
+          <div class="occasion-header-bar">
+            <span class="occasion-number-chip">OCCASION 01</span>
+            <span class="occasion-date-pill">Friday, 12 February 2027</span>
+          </div>
+          <h3 class="occasion-title">Mehendi &amp; Sangeet</h3>
+          <div class="occasion-tagline">Henna &amp; Folk Rhythms Under the Courtyard Stars</div>
+          <div class="occasion-grid">
+            <div class="info-box">
+              <span class="info-box-label">Time</span>
+              <span class="info-box-value">4:00 PM onwards</span>
+            </div>
+            <div class="info-box">
+              <span class="info-box-label">Venue</span>
+              <span class="info-box-value">The Marigold Courtyard</span>
+            </div>
+            <div class="info-box">
+              <span class="info-box-label">Attire</span>
+              <span class="info-box-value">Emerald, Mustard &amp; Festive Florals</span>
+            </div>
+          </div>
+          <p class="occasion-desc">
+            An afternoon steeped in fragrant henna, celebratory music, traditional dholak beats, and lively family performances in the palace gardens.
+          </p>
+          <div class="occasion-action-row">
+            <a class="cal-btn" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mehendi+%26+Sangeet+-+Ahad+%26+Ayesha&dates=20270212T103000Z/20270212T163000Z&details=Mehendi+Ceremony+at+The+Marigold+Courtyard&location=The+Grand+Heritage+Palace,+Jaipur">
+              <span>📅</span> Add Mehendi to Calendar
+            </a>
+            <span class="attire-pill">Attire: Traditional Festive</span>
+          </div>
+        </article>
+
+        <!-- Occasion 2: Haldi -->
+        <article class="occasion-card theme-haldi" id="occasion-1">
+          <div class="occasion-header-bar">
+            <span class="occasion-number-chip">OCCASION 02</span>
+            <span class="occasion-date-pill">Saturday, 13 February 2027</span>
+          </div>
+          <h3 class="occasion-title">The Haldi Ceremony</h3>
+          <div class="occasion-tagline">Sunlit Turmeric Blessings &amp; Petal Showers</div>
+          <div class="occasion-grid">
+            <div class="info-box">
+              <span class="info-box-label">Time</span>
+              <span class="info-box-value">10:30 AM onwards</span>
+            </div>
+            <div class="info-box">
+              <span class="info-box-label">Venue</span>
+              <span class="info-box-value">The Lotus Pavilion</span>
+            </div>
+            <div class="info-box">
+              <span class="info-box-label">Attire</span>
+              <span class="info-box-value">Sunshine Saffron &amp; Ivory</span>
+            </div>
+          </div>
+          <p class="occasion-desc">
+            A morning of radiant smiles and laughter as elders and beloved friends bless the bride and groom with auspicious turmeric, rosewater, and fresh blossoms.
+          </p>
+          <div class="occasion-action-row">
+            <a class="cal-btn" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Haldi+Ceremony+-+Ahad+%26+Ayesha&dates=20270213T050000Z/20270213T090000Z&details=Haldi+Ceremony+at+The+Lotus+Pavilion&location=The+Grand+Heritage+Palace,+Jaipur">
+              <span>📅</span> Add Haldi to Calendar
+            </a>
+            <span class="attire-pill">Attire: Sunlit Yellows</span>
+          </div>
+        </article>
+
+        <!-- Occasion 3: Nikah Ceremony -->
+        <article class="occasion-card theme-nikah" id="occasion-2">
+          <div class="occasion-header-bar">
+            <span class="occasion-number-chip">OCCASION 03</span>
+            <span class="occasion-date-pill">Sunday, 14 February 2027</span>
+          </div>
+          <h3 class="occasion-title">The Nikah Ceremony</h3>
+          <div class="occasion-tagline">The Sacred Vows &amp; Auspicious Beginning</div>
+          <div class="occasion-grid">
+            <div class="info-box">
+              <span class="info-box-label">Time</span>
+              <span class="info-box-value">7:00 PM Prompt</span>
+            </div>
+            <div class="info-box">
+              <span class="info-box-label">Venue</span>
+              <span class="info-box-value">Grand Durbar Ballroom</span>
+            </div>
+            <div class="info-box">
+              <span class="info-box-label">Attire</span>
+              <span class="info-box-value">Royal Traditional / Formal Velvet</span>
+            </div>
+          </div>
+          <p class="occasion-desc">
+            The solemn vows, recitation of verses, and blessed acceptance that unite two souls in matrimonial grace, followed by a royal feast.
+          </p>
+          <div class="occasion-action-row">
+            <a class="cal-btn" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Nikah+Wedding+Ceremony+-+Ahad+%26+Ayesha&dates=20270214T133000Z/20270214T183000Z&details=Nikah+Ceremony+at+Grand+Durbar+Ballroom&location=The+Grand+Heritage+Palace,+Jaipur">
+              <span>📅</span> Add Nikah to Calendar
+            </a>
+            <span class="attire-pill">Attire: Royal Formal</span>
+          </div>
+        </article>
+
+        <!-- Occasion 4: Walima Reception -->
+        <article class="occasion-card theme-reception" id="occasion-3">
+          <div class="occasion-header-bar">
+            <span class="occasion-number-chip">OCCASION 04</span>
+            <span class="occasion-date-pill">Monday, 15 February 2027</span>
+          </div>
+          <h3 class="occasion-title">The Grand Walima</h3>
+          <div class="occasion-tagline">A Starlit Evening of Feasts &amp; Splendour</div>
+          <div class="occasion-grid">
+            <div class="info-box">
+              <span class="info-box-label">Time</span>
+              <span class="info-box-value">8:00 PM onwards</span>
+            </div>
+            <div class="info-box">
+              <span class="info-box-label">Venue</span>
+              <span class="info-box-value">The Royal Crystal Lawns</span>
+            </div>
+            <div class="info-box">
+              <span class="info-box-label">Attire</span>
+              <span class="info-box-value">Black Tie / Evening Elegance</span>
+            </div>
+          </div>
+          <p class="occasion-desc">
+            An enchanting evening celebrating our new journey together, adorned with culinary delicacies, warm toasts, and cherished memories under the palace lanterns.
+          </p>
+          <div class="occasion-action-row">
+            <a class="cal-btn" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walima+Reception+-+Ahad+%26+Ayesha&dates=20270215T143000Z/20270215T193000Z&details=Walima+Reception+at+The+Royal+Crystal+Lawns&location=The+Grand+Heritage+Palace,+Jaipur">
+              <span>📅</span> Add Walima to Calendar
+            </a>
+            <span class="attire-pill">Attire: Black Tie Elegance</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         SECTION 4: THE DESTINATION (SPLIT ASYMMETRICAL BENTO)
+         ------------------------------------------------------------- -->
+    <section class="container" id="venueSection">
+      <div class="section-head reveal">
+        <span class="section-script">The Destination</span>
+        <h2 class="section-title">The Grand Heritage Palace</h2>
+        <div class="gold-divider"><span>✦</span></div>
+      </div>
+
+      <div class="destination-bento reveal">
+        <!-- Venue Details Console -->
+        <div class="venue-details-card">
+          <div>
+            <span class="venue-badge">Royal Rajasthan Venue</span>
+            <h3 class="venue-name">The Grand Heritage Palace</h3>
+            <p class="venue-address">
+              100 Royal Heritage Avenue, Royal Garden Estate, Jaipur, Rajasthan 302001, India
+            </p>
+
+            <button class="copy-address-btn" id="copyAddressBtn">
+              <span>📋</span> Copy Exact Address
+            </button>
+
+            <div class="travel-chips">
+              <div class="travel-chip">
+                <span>✈️</span> <strong>Jaipur Airport (JAI):</strong> 25 minutes drive
+              </div>
+              <div class="travel-chip">
+                <span>🚂</span> <strong>Jaipur Junction Railway:</strong> 20 minutes drive
+              </div>
+              <div class="travel-chip">
+                <span>🅿️</span> <strong>Valet Parking:</strong> Available on arrival
+              </div>
+            </div>
+          </div>
+
+          <div class="directions-btn-group">
+            <a class="btn-route" target="_blank" rel="noopener noreferrer" href="https://maps.google.com/maps?daddr=100+Royal+Heritage+Avenue,+Royal+Garden+Estate,+Jaipur,+Rajasthan">
+              Google Maps
+            </a>
+            <a class="btn-route" style="background:rgba(212,175,55,0.18); color:#ffffff; border:1px solid var(--line-strong);" target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/?daddr=100+Royal+Heritage+Avenue,+Royal+Garden+Estate,+Jaipur,+Rajasthan">
+              Apple Maps
+            </a>
+          </div>
+        </div>
+
+        <!-- Styled Dark-Gold Frame Map -->
+        <div class="map-container-card">
+          <iframe 
+            src="https://maps.google.com/maps?q=100%20Royal%20Heritage%20Avenue%2C%20Royal%20Garden%20Estate%2C%20Jaipur%2C%20Rajasthan&z=15&ie=UTF8&output=embed" 
+            title="Google Maps displaying The Grand Heritage Palace" 
+            loading="lazy" 
+            referrerpolicy="strict-origin-when-cross-origin" 
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         SECTION 5: INTERACTIVE BLESSINGS & DIGITAL GUESTBOOK
+         ------------------------------------------------------------- -->
+    <section class="container" id="guestbookSection">
+      <div class="section-head reveal">
+        <span class="section-script">Your Warm Wishes</span>
+        <h2 class="section-title">Digital Blessings &amp; RSVP</h2>
+        <div class="gold-divider"><span>✦</span></div>
+      </div>
+
+      <div class="guestbook-card reveal">
+        <!-- 21st.dev Segmented Control -->
+        <div class="rsvp-segmented" role="radiogroup" aria-label="RSVP status selection">
+          <button class="rsvp-opt selected" id="rsvpAttending" type="button">
+            ✨ Attending with Joy
+          </button>
+          <button class="rsvp-opt" id="rsvpRemote" type="button">
+            🕊️ Sending Love From Afar
+          </button>
+        </div>
+
+        <!-- Quick Blessing Chips -->
+        <div class="blessing-pills-row">
+          <button class="blessing-quick-chip" type="button">Mabrook &amp; Congratulations! 🎉</button>
+          <button class="blessing-quick-chip" type="button">May Allah bless your union! ✨</button>
+          <button class="blessing-quick-chip" type="button">Endless joy &amp; happiness! 💛</button>
+          <button class="blessing-quick-chip" type="button">Counting down the days! 🥂</button>
+        </div>
+
+        <!-- Guest Wish Form -->
+        <form id="blessingForm" onsubmit="return false;">
+          <div class="guest-input-wrap">
+            <input type="text" class="guest-name-field" id="guestName" placeholder="Your Name(s)" required>
+            <textarea class="guest-msg-field" id="guestMsg" placeholder="Share a loving note, blessing or memory for Ahad &amp; Ayesha..." required></textarea>
+          </div>
+          <button class="btn-send-blessing" id="submitBlessingBtn" type="button">
+            Send Warm Blessing ✨
+          </button>
+        </form>
+
+        <!-- Live Blessings Stream Marquee -->
+        <div class="blessings-stream-box">
+          <div class="stream-track" id="streamTrack">
+            <div class="blessing-card-pill">
+              <span class="blessing-author">Farhan &amp; Sania:</span>
+              <span class="blessing-text">May your marriage be blessed with endless laughter and peace! 💛</span>
+            </div>
+            <div class="blessing-card-pill">
+              <span class="blessing-author">Uncle Rasheed:</span>
+              <span class="blessing-text">Barakallahu lakuma wa baraka alaykuma. So happy for you both! ✨</span>
+            </div>
+            <div class="blessing-card-pill">
+              <span class="blessing-author">Zoya &amp; Family:</span>
+              <span class="blessing-text">Counting down to the most royal celebration of the year! 🎉</span>
+            </div>
+            <div class="blessing-card-pill">
+              <span class="blessing-author">Dr. Nadeem:</span>
+              <span class="blessing-text">Warmest prayers and heartfelt congratulations from Dubai! 🥂</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         SECTION 6: GRAND FINALE & SIGNATURES
+         ------------------------------------------------------------- -->
+    <section class="container" id="finaleSection">
+      <div class="finale-card reveal">
+        <span class="section-script">With Our Deepest Gratitude</span>
+        <blockquote class="finale-quote">
+          “Your gracious presence, warm prayers, and laughter will make our wedding celebration truly unforgettable.”
+        </blockquote>
+        
+        <div class="signatures-row">
+          <span class="sig-name">Ahad</span>
+          <span class="sig-amp">&amp;</span>
+          <span class="sig-name">Ayesha</span>
+        </div>
+
+        <p style="font: 500 0.8rem var(--font-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--celebration-gold); margin-bottom: 8px;">
+          The Families of Zubair Ahmed &amp; Tariq Siddiqui
+        </p>
+        <span style="font-size: 0.88rem; color: var(--ink-muted);">Sunday, 14 February 2027 • Jaipur, Rajasthan</span>
+
+        <div class="master-cal-actions">
+          <a class="btn-master-cal" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Celebration:+Ahad+%26+Ayesha&dates=20270214T133000Z/20270214T183000Z&details=Together+with+their+families,+Ahad+and+Ayesha+request+the+pleasure+of+your+company+at+their+wedding+celebration.&location=The+Grand+Heritage+Palace,+100+Royal+Heritage+Avenue,+Jaipur,+Rajasthan">
+            <span>📅</span> Add All Events To Google Calendar
+          </a>
+          <button class="btn-ics" id="downloadIcsBtn" type="button">
+            <span>💾</span> Download iCal (.ics)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         OFFICIAL FOOTER (Dawat Naama Brand Banner - Preserved)
+         ------------------------------------------------------------- -->
+    <footer class="brand-footer" id="footerCredits">
+      <div class="footer-wrap">
+        <a href="https://instagram.com/dawatnaama.digital" target="_blank" rel="noopener noreferrer" class="footer-banner-link" aria-label="Dawat Naama Digital Invitations">
+          <img class="footer-banner-img" src="dawat-naama-footer.png" alt="Dawat Naama" width="600" height="181" decoding="async">
+        </a>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<!-- Interactive Toast Feedback -->
+<div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+<script>
+/* -------------------------------------------------------------
+   WEDDING CONFIGURATION & CORE STATE
+   ------------------------------------------------------------- */
+const weddingData = {
+  groom: "Ahad",
+  bride: "Ayesha",
+  dateIso: "2027-02-14T19:00:00",
+  venue: "The Grand Heritage Palace",
+  address: "100 Royal Heritage Avenue, Royal Garden Estate, Jaipur, Rajasthan",
+  duaInitial: 1482
+};
+
+const $ = id => document.getElementById(id);
+let scratchUnlocked = false;
+
+/* -------------------------------------------------------------
+   TOAST NOTIFICATION HELPER
+   ------------------------------------------------------------- */
+function showToast(message) {
+  const toast = $('toastMsg');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2800);
+}
+
+/* -------------------------------------------------------------
+   GATEFOLD SMOOTH OPENING SEQUENCE (Preserved)
+   ------------------------------------------------------------- */
+function openIntro() {
+  const intro = $('intro');
+  if (intro.classList.contains('opening')) return;
+
+  // 1. Play soundtrack
+  const audio = $('music');
+  if (audio) {
+    audio.currentTime = 0;
+    audio.play().then(() => {
+      $('audioToggle').innerHTML = '🔊';
+      $('audioToggle').setAttribute('aria-label', 'Pause music');
+    }).catch(() => {
+      $('audioToggle').innerHTML = '♫';
+    });
+  }
+
+  // 2. Burst gold sparkles from seal trigger
+  burstSparkles();
+
+  // 3. Initiate buttery smooth outward flap glide
+  intro.classList.add('opening');
+
+  // 4. Start background hero video
+  const video = $('heroVideo');
+  if (video) {
+    video.play().catch(() => {});
+  }
+
+  // 5. Trigger Hero Staggered Kinetic Typography (One by One)
+  setTimeout(() => {
+    document.body.classList.remove('locked');
+    $('hero').classList.add('hero-active');
+  }, 400);
+
+  // 6. Dismiss overlay once flaps glide clear
+  setTimeout(() => {
+    intro.classList.add('dismissed');
+    observeReveals();
+  }, 1650);
+}
+
+// Seal trigger click & keyboard events
+$('sealTrigger').addEventListener('click', openIntro);
+$('sealTrigger').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    openIntro();
+  }
+});
+
+// Skip button
+$('skip').addEventListener('click', () => {
+  const intro = $('intro');
+  intro.classList.add('opening');
+  document.body.classList.remove('locked');
+  $('hero').classList.add('hero-active');
+  const video = $('heroVideo');
+  if (video) video.play().catch(() => {});
+  setTimeout(() => {
+    intro.classList.add('dismissed');
+    observeReveals();
+  }, 400);
+});
+
+// Replay button logic
+$('replayBtn').addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  const intro = $('intro');
+  intro.style.display = 'flex';
+  intro.style.visibility = 'visible';
+  intro.classList.remove('dismissed');
+  void intro.offsetWidth; // force browser reflow
+  intro.classList.remove('opening');
+  document.body.classList.add('locked');
+  $('hero').classList.remove('hero-active');
+});
+
+// Music toggle button
+$('audioToggle').addEventListener('click', async () => {
+  const audio = $('music');
+  try {
+    if (audio.paused) {
+      await audio.play();
+      $('audioToggle').innerHTML = '🔊';
+      $('audioToggle').setAttribute('aria-label', 'Pause music');
+    } else {
+      audio.pause();
+      $('audioToggle').innerHTML = '🔇';
+      $('audioToggle').setAttribute('aria-label', 'Play music');
+    }
+  } catch (e) {
+    console.info('Audio playback requires user gesture.');
+  }
+});
+
+// Scroll Cue smooth scroll
+$('scrollCue').addEventListener('click', () => {
+  $('sacredSection').scrollIntoView({ behavior: 'smooth' });
+});
+
+/* -------------------------------------------------------------
+   HERO LIVE COUNTDOWN TIMER
+   ------------------------------------------------------------- */
+function updateCountdown() {
+  const targetTime = new Date(weddingData.dateIso).getTime();
+  const diff = targetTime - Date.now();
+  if (diff <= 0) {
+    $('heroCountdown').style.display = 'none';
+    return;
+  }
+  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const m = Math.floor((diff / (1000 * 60)) % 60);
+  const s = Math.floor((diff / 1000) % 60);
+
+  $('days').textContent = String(d).padStart(2, '0');
+  $('hours').textContent = String(h).padStart(2, '0');
+  $('minutes').textContent = String(m).padStart(2, '0');
+  $('seconds').textContent = String(s).padStart(2, '0');
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+/* -------------------------------------------------------------
+   SCROLL REVEAL OBSERVER
+   ------------------------------------------------------------- */
+const observer = new IntersectionObserver((entries, obs) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      obs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+function observeReveals() {
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+}
+
+/* -------------------------------------------------------------
+   INTERACTIVE DUA COUNTER WIDGET
+   ------------------------------------------------------------- */
+let currentDuas = weddingData.duaInitial;
+$('sendDuaBtn').addEventListener('click', function(e) {
+  currentDuas++;
+  $('duaCount').textContent = currentDuas.toLocaleString();
+  showToast("✨ Ameen! May Allah bless your prayers.");
+  
+  // Floating flower / heart particle
+  const rect = this.getBoundingClientRect();
+  const particle = document.createElement('div');
+  particle.textContent = Math.random() > 0.5 ? '✨ Ameen' : '💛 Dua';
+  particle.style.position = 'fixed';
+  particle.style.left = `${e.clientX || (rect.left + rect.width / 2)}px`;
+  particle.style.top = `${e.clientY || rect.top}px`;
+  particle.style.color = '#f8df8e';
+  particle.style.fontSize = '14px';
+  particle.style.fontWeight = '700';
+  particle.style.pointerEvents = 'none';
+  particle.style.zIndex = '3500';
+  particle.style.transition = 'all 1.2s cubic-bezier(0.16, 1, 0.3, 1)';
+  document.body.appendChild(particle);
+
+  requestAnimationFrame(() => {
+    particle.style.transform = `translate(${(Math.random() - 0.5) * 60}px, -70px) scale(1.2)`;
+    particle.style.opacity = '0';
+  });
+
+  setTimeout(() => particle.remove(), 1200);
+});
+
+/* -------------------------------------------------------------
+   3D GYRO-TILT SCRATCH VAULT CARD
+   ------------------------------------------------------------- */
+const tiltCard = $('scratchTiltCard');
+if (tiltCard) {
+  tiltCard.addEventListener('mousemove', e => {
+    const rect = tiltCard.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = ((y - centerY) / centerY) * -8;
+    const rotateY = ((x - centerX) / centerX) * 8;
+    tiltCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  });
+
+  tiltCard.addEventListener('mouseleave', () => {
+    tiltCard.style.transform = `rotateX(0deg) rotateY(0deg)`;
+  });
+}
+
+/* -------------------------------------------------------------
+   INTERACTIVE GOLD FOIL SCRATCH ENGINE
+   ------------------------------------------------------------- */
+function initScratch() {
+  const canvas = $('scratch-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  if (!ctx) return;
+
+  let isScratching = false;
+  let cleared = false;
+  let lastPoint = null;
+
+  function paintFoil() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.scale(dpr, dpr);
+
+    // Luxury gold gradient fill
+    const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+    grad.addColorStop(0, '#c5a46d');
+    grad.addColorStop(0.3, '#f8df8e');
+    grad.addColorStop(0.65, '#b89329');
+    grad.addColorStop(1, '#8c6b2b');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, rect.width, rect.height);
+
+    // Subtle metallic stippling pattern
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+    for (let i = 0; i < 400; i++) {
+      ctx.fillRect(Math.random() * rect.width, Math.random() * rect.height, 1.5, 1.5);
+    }
+
+    // Border and Calligraphic Text
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(10, 10, rect.width - 20, rect.height - 20);
+
+    ctx.fillStyle = '#423112';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '600 13px Montserrat, sans-serif';
+    ctx.fillText('SCRATCH TO REVEAL THE DATE', rect.width / 2, rect.height / 2 + 16);
+    ctx.font = 'italic 500 24px "Cormorant Garamond", serif';
+    ctx.fillText('A Royal Surprise Awaits', rect.width / 2, rect.height / 2 - 14);
+  }
+
+  function getPoint(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top
+    };
+  }
+
+  function scratchLine(p1, p2) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 50;
+    ctx.beginPath();
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(p2.x, p2.y, 25, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function checkClearance() {
+    if (cleared) return;
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.width;
+    const h = canvas.height;
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const data = imgData.data;
+    let transparent = 0;
+    const totalSamples = data.length / 32;
+
+    for (let i = 3; i < data.length; i += 32) {
+      if (data[i] < 30) transparent++;
+    }
+
+    const pct = Math.min(100, Math.round((transparent / totalSamples) * 100));
+    $('scratchMeter').textContent = `${pct}% CLEARED`;
+
+    if (pct >= 48 && !cleared) {
+      cleared = true;
+      unlockCelebration();
+    }
+  }
+
+  function unlockCelebration() {
+    canvas.style.opacity = '0';
+    canvas.style.pointerEvents = 'none';
+    $('scratchHintTxt').textContent = '✨ Date revealed! Save the date.';
+    $('scratchMeter').textContent = '100% UNLOCKED';
+
+    const gateBanner = $('gateBanner');
+    gateBanner.classList.add('unlocked');
+    $('gateLockIcon').textContent = '🎉';
+    $('gateStatusText').textContent = 'Celebration unlocked! Explore the itinerary below.';
+
+    $('gatedContentSuite').classList.add('unlocked');
+    showToast('🎉 Itinerary Unlocked!');
+    setTimeout(observeReveals, 100);
+  }
+
+  canvas.addEventListener('pointerdown', e => {
+    isScratching = true;
+    lastPoint = getPoint(e);
+    scratchLine(lastPoint, lastPoint);
+  });
+
+  canvas.addEventListener('pointermove', e => {
+    if (!isScratching || cleared) return;
+    const currentPoint = getPoint(e);
+    scratchLine(lastPoint, currentPoint);
+    lastPoint = currentPoint;
+    checkClearance();
+  });
+
+  const stopScratching = () => {
+    isScratching = false;
+    lastPoint = null;
+  };
+  canvas.addEventListener('pointerup', stopScratching);
+  canvas.addEventListener('pointercancel', stopScratching);
+
+  window.addEventListener('resize', () => {
+    if (!cleared) paintFoil();
+  });
+  paintFoil();
+}
+
+/* -------------------------------------------------------------
+   SECTION 3: HORIZONTAL TAB-CARD SUITE INTERACTION
+   ------------------------------------------------------------- */
+document.querySelectorAll('.tab-pill').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const tabIdx = this.dataset.tab;
+    document.querySelectorAll('.tab-pill').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+
+    document.querySelectorAll('.occasion-card').forEach(card => card.classList.remove('active'));
+    $(`occasion-${tabIdx}`).classList.add('active');
+  });
+});
+
+/* -------------------------------------------------------------
+   SECTION 4: COPY ADDRESS & VENUE TOOLS
+   ------------------------------------------------------------- */
+$('copyAddressBtn').addEventListener('click', () => {
+  navigator.clipboard.writeText(weddingData.address).then(() => {
+    showToast('✓ Address copied to clipboard!');
+  }).catch(() => {
+    showToast('The Grand Heritage Palace, Jaipur, Rajasthan');
+  });
+});
+
+/* -------------------------------------------------------------
+   SECTION 5: DIGITAL GUESTBOOK & RSVP ENGINE
+   ------------------------------------------------------------- */
+$('rsvpAttending').addEventListener('click', function() {
+  this.classList.add('selected');
+  $('rsvpRemote').classList.remove('selected');
+});
+
+$('rsvpRemote').addEventListener('click', function() {
+  this.classList.add('selected');
+  $('rsvpAttending').classList.remove('selected');
+});
+
+document.querySelectorAll('.blessing-quick-chip').forEach(chip => {
+  chip.addEventListener('click', function() {
+    $('guestMsg').value = this.textContent;
+  });
+});
+
+$('submitBlessingBtn').addEventListener('click', () => {
+  const name = $('guestName').value.trim();
+  const msg = $('guestMsg').value.trim();
+
+  if (!name || !msg) {
+    showToast('Please enter your name and message!');
+    return;
+  }
+
+  // Add to marquee stream
+  const pill = document.createElement('div');
+  pill.className = 'blessing-card-pill';
+  pill.innerHTML = `<span class="blessing-author">${escapeHTML(name)}:</span><span class="blessing-text">${escapeHTML(msg)}</span>`;
+  $('streamTrack').prepend(pill);
+
+  showToast('✨ Thank you! Your blessing was posted.');
+  $('guestName').value = '';
+  $('guestMsg').value = '';
+});
+
+function escapeHTML(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
+}
+
+/* -------------------------------------------------------------
+   SECTION 6: CLIENT-SIDE ICAL (.ICS) GENERATOR
+   ------------------------------------------------------------- */
+$('downloadIcsBtn').addEventListener('click', () => {
+  const icsData = `BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dawat Naama//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:wedding-ahad-ayesha-2027@dawatnaama.digital
+DTSTAMP:20261130T000000Z
+DTSTART:20270214T133000Z
+DTEND:20270214T183000Z
+SUMMARY:Wedding of Ahad & Ayesha
+DESCRIPTION:The Royal Wedding Celebration of Ahad & Ayesha at The Grand Heritage Palace, Jaipur.
+LOCATION:The Grand Heritage Palace, 100 Royal Heritage Avenue, Jaipur, Rajasthan
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR`;
+
+  const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'Ahad_Ayesha_Wedding_Invitation.ics';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  showToast('📅 Calendar invite downloaded!');
+});
+
+/* -------------------------------------------------------------
+   AMBIENT & BURST SPARKLE PARTICLE SYSTEM (Opening)
+   ------------------------------------------------------------- */
+const sparkCanvas = $('sparkles-canvas');
+const sparkCtx = sparkCanvas ? sparkCanvas.getContext('2d') : null;
+let sparkles = [];
+
+function resizeSparkles() {
+  if (!sparkCanvas) return;
+  const stage = $('envelopeStage');
+  if (stage) {
+    sparkCanvas.width = stage.clientWidth;
+    sparkCanvas.height = stage.clientHeight;
+  }
+}
+window.addEventListener('resize', resizeSparkles);
+resizeSparkles();
+
+class Sparkle {
+  constructor(x, y, isBurst = false) {
+    this.x = x || Math.random() * (sparkCanvas ? sparkCanvas.width : 400);
+    this.y = y || Math.random() * (sparkCanvas ? sparkCanvas.height : 600);
+    this.size = Math.random() * 2.2 + 1;
+    this.speedX = isBurst ? (Math.random() - 0.5) * 5.5 : (Math.random() - 0.5) * 0.35;
+    this.speedY = isBurst ? (Math.random() - 0.5) * 5.5 : -Math.random() * 0.5 - 0.15;
+    this.opacity = Math.random() * 0.7 + 0.3;
+    this.fadeSpeed = isBurst ? Math.random() * 0.02 + 0.015 : Math.random() * 0.007 + 0.003;
+    this.hue = Math.random() > 0.3 ? '#d4af37' : '#ffd700';
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    this.opacity -= this.fadeSpeed;
+  }
+  draw() {
+    if (!sparkCtx) return;
+    sparkCtx.save();
+    sparkCtx.globalAlpha = Math.max(0, this.opacity);
+    sparkCtx.fillStyle = this.hue;
+    sparkCtx.shadowBlur = 7;
+    sparkCtx.shadowColor = '#d4af37';
+    sparkCtx.beginPath();
+    sparkCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    sparkCtx.fill();
+    sparkCtx.restore();
+  }
+}
+
+function burstSparkles() {
+  if (!sparkCanvas) return;
+  const trigger = $('sealTrigger');
+  const stage = $('envelopeStage');
+  if (!trigger || !stage) return;
+  const tRect = trigger.getBoundingClientRect();
+  const sRect = stage.getBoundingClientRect();
+  const originX = tRect.left - sRect.left + tRect.width / 2;
+  const originY = tRect.top - sRect.top + tRect.height / 2;
+
+  for (let i = 0; i < 40; i++) {
+    sparkles.push(new Sparkle(originX, originY, true));
+  }
+}
+
+function animateSparkles() {
+  if (!sparkCtx || !sparkCanvas) return;
+  sparkCtx.clearRect(0, 0, sparkCanvas.width, sparkCanvas.height);
+
+  if (sparkles.length < 24 && Math.random() < 0.16) {
+    sparkles.push(new Sparkle());
+  }
+
+  for (let i = sparkles.length - 1; i >= 0; i--) {
+    const s = sparkles[i];
+    s.update();
+    s.draw();
+    if (s.opacity <= 0) {
+      sparkles.splice(i, 1);
+    }
+  }
+  requestAnimationFrame(animateSparkles);
+}
+
+/* -------------------------------------------------------------
+   INITIALIZATION ON DOM LOAD
+   ------------------------------------------------------------- */
+document.addEventListener('DOMContentLoaded', () => {
+  initScratch();
+  animateSparkles();
+});
+</script>
+</body>
+</html>
